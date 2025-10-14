@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Classic Solitaire</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-spade"></i>
+                    <h1>Classic Solitaire</h1>
+                </div>
+                <div class="user-info">
+                    <div class="user-details">
+                        <span class="welcome-text">Welcome, <span id="userName"></span>!</span>
+                        <div class="user-stats">
+                            <span class="stat">Games: <span id="gamesPlayed">0</span></span>
+                            <span class="stat">Wins: <span id="gamesWon">0</span></span>
+                        </div>
+                    </div>
+                    <button class="logout-btn" id="logoutBtn">
+                        <i class="fas fa-sign-out-alt"></i>
+                        Logout
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Game Menu -->
+            <div class="game-menu" id="gameMenu">
+                <div class="menu-card">
+                    <div class="menu-header">
+                        <h2>Choose Your Game</h2>
+                        <p>Select a solitaire variant to start playing</p>
+                    </div>
+                    
+                    <div class="game-options">
+                        <div class="game-option" data-game="normal">
+                            <div class="game-icon">
+                                <i class="fas fa-cards-blank"></i>
+                            </div>
+                            <h3>Normal Solitaire</h3>
+                            <p>The classic solitaire game with 52 cards</p>
+                            <button class="play-btn">Play Now</button>
+                        </div>
+                        
+                        <div class="game-option" data-game="klondike">
+                            <div class="game-icon">
+                                <i class="fas fa-cards-blank"></i>
+                            </div>
+                            <h3>Klondike Solitaire</h3>
+                            <p>Advanced variant coming soon</p>
+                            <button class="play-btn">Coming Soon</button>
+                        </div>
+                        
+                        <div class="game-option" data-game="spider">
+                            <div class="game-icon">
+                                <i class="fas fa-spider"></i>
+                            </div>
+                            <h3>Spider Solitaire</h3>
+                            <p>Challenge yourself with 2 suits</p>
+                            <button class="play-btn">Coming Soon</button>
+                        </div>
+                    </div>
+                    
+                    <div class="quick-stats">
+                        <h3>Your Statistics</h3>
+                        <div class="stats-grid">
+                            <div class="stat-item">
+                                <i class="fas fa-trophy"></i>
+                                <span class="stat-label">Best Time</span>
+                                <span class="stat-value" id="bestTime">--:--</span>
+                            </div>
+                            <div class="stat-item">
+                                <i class="fas fa-chart-line"></i>
+                                <span class="stat-label">Win Rate</span>
+                                <span class="stat-value" id="winRate">0%</span>
+                            </div>
+                            <div class="stat-item">
+                                <i class="fas fa-clock"></i>
+                                <span class="stat-label">Total Time</span>
+                                <span class="stat-value" id="totalTime">0h 0m</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Game Board -->
+            <div class="game-board" id="gameBoard" style="display: none;">
+                <div class="game-header">
+                    <div class="game-info">
+                        <h2 id="gameTitle">Normal Solitaire</h2>
+                        <div class="game-stats">
+                            <span class="timer">
+                                <i class="fas fa-clock"></i>
+                                <span id="gameTimer">00:00</span>
+                            </span>
+                            <span class="moves">
+                                <i class="fas fa-exchange-alt"></i>
+                                <span id="moveCount">0</span> moves
+                            </span>
+                        </div>
+                    </div>
+                    <div class="game-controls">
+                        <button class="control-btn" id="newGameBtn">
+                            <i class="fas fa-plus"></i>
+                            New Game
+                        </button>
+                        <button class="control-btn" id="undoBtn" disabled>
+                            <i class="fas fa-undo"></i>
+                            Undo
+                        </button>
+                        <button class="control-btn" id="hintBtn">
+                            <i class="fas fa-lightbulb"></i>
+                            Hint
+                        </button>
+                        <button class="control-btn" id="menuBtn">
+                            <i class="fas fa-bars"></i>
+                            Menu
+                        </button>
+                    </div>
+                </div>
+
+                <div class="game-area">
+                    <!-- Foundation Piles -->
+                    <div class="foundation-area">
+                        <div class="foundation-pile" data-suit="hearts">
+                            <div class="pile-header">Hearts</div>
+                            <div class="pile-content"></div>
+                        </div>
+                        <div class="foundation-pile" data-suit="diamonds">
+                            <div class="pile-header">Diamonds</div>
+                            <div class="pile-content"></div>
+                        </div>
+                        <div class="foundation-pile" data-suit="clubs">
+                            <div class="pile-header">Clubs</div>
+                            <div class="pile-content"></div>
+                        </div>
+                        <div class="foundation-pile" data-suit="spades">
+                            <div class="pile-header">Spades</div>
+                            <div class="pile-content"></div>
+                        </div>
+                    </div>
+
+                    <!-- Stock and Waste Piles -->
+                    <div class="stock-waste-area">
+                        <div class="stock-pile">
+                            <div class="pile-header">Stock</div>
+                            <div class="pile-content" id="stockPile"></div>
+                        </div>
+                        <div class="waste-pile">
+                            <div class="pile-header">Waste</div>
+                            <div class="pile-content" id="wastePile"></div>
+                        </div>
+                    </div>
+
+                    <!-- Tableau -->
+                    <div class="tableau-area">
+                        <div class="tableau-pile" data-column="0">
+                            <div class="pile-content"></div>
+                        </div>
+                        <div class="tableau-pile" data-column="1">
+                            <div class="pile-content"></div>
+                        </div>
+                        <div class="tableau-pile" data-column="2">
+                            <div class="pile-content"></div>
+                        </div>
+                        <div class="tableau-pile" data-column="3">
+                            <div class="pile-content"></div>
+                        </div>
+                        <div class="tableau-pile" data-column="4">
+                            <div class="pile-content"></div>
+                        </div>
+                        <div class="tableau-pile" data-column="5">
+                            <div class="pile-content"></div>
+                        </div>
+                        <div class="tableau-pile" data-column="6">
+                            <div class="pile-content"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Game Over Modal -->
+    <div class="modal" id="gameOverModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="gameOverTitle">Congratulations!</h2>
+                <button class="close-btn" id="closeModalBtn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="game-result">
+                    <div class="result-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <div class="result-stats">
+                        <div class="result-stat">
+                            <span class="stat-label">Time</span>
+                            <span class="stat-value" id="finalTime">00:00</span>
+                        </div>
+                        <div class="result-stat">
+                            <span class="stat-label">Moves</span>
+                            <span class="stat-value" id="finalMoves">0</span>
+                        </div>
+                        <div class="result-stat">
+                            <span class="stat-label">Score</span>
+                            <span class="stat-value" id="finalScore">0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" id="playAgainBtn">Play Again</button>
+                <button class="btn btn-secondary" id="backToMenuBtn">Back to Menu</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+</html>
